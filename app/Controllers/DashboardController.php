@@ -3,7 +3,6 @@
 namespace App\Controllers;
 
 use Config\Database;
-use DateTimeImmutable;
 
 class DashboardController extends BaseController
 {
@@ -22,44 +21,13 @@ class DashboardController extends BaseController
         $recent = $db->table('stock_movements m')->select('m.*, p.code, p.name AS product_name, u.name AS user_name')->join('products p', 'p.id = m.product_id')->join('users u', 'u.id = m.created_by')->orderBy('m.created_at', 'DESC')->limit(7)->get()->getResultArray();
 
         $managerView = in_array(session()->get('role'), ['manager', 'owner'], true);
-        $salesStats = null;
-        $chartData = null;
+        $monthlyActivity = [];
         if ($managerView) {
-            $firstDay = date('Y-m-01');
-            $currentSales = $db->table('sales')->selectSum('total', 'revenue')->selectSum('quantity', 'units')->where('sold_at >=', $firstDay)->where('sold_at <=', date('Y-m-d'))->get()->getRowArray();
-            $topCategory = $db->table('sales s')->select('c.name, SUM(s.total) AS revenue')->join('products p', 'p.id = s.product_id')->join('categories c', 'c.id = p.category_id')->where('s.sold_at >=', $firstDay)->where('s.sold_at <=', date('Y-m-d'))->groupBy('c.id, c.name')->orderBy('revenue', 'DESC')->get()->getRowArray();
-            $salesStats = ['revenue' => (float) ($currentSales['revenue'] ?? 0), 'units' => (int) ($currentSales['units'] ?? 0), 'top_category' => $topCategory['name'] ?? 'Belum ada'];
-
-            $start = (new DateTimeImmutable('first day of this month'))->modify('-5 months');
-            $monthValues = [];
-            $cursor = $start;
-            for ($i = 0; $i < 6; $i++) {
-                $monthValues[$cursor->format('Y-m')] = 0.0;
-                $cursor = $cursor->modify('+1 month');
-            }
-            $rows = $db->table('sales')->select("DATE_FORMAT(sold_at, '%Y-%m') AS month_key", false)->selectSum('total', 'revenue')->where('sold_at >=', $start->format('Y-m-d'))->where('sold_at <=', date('Y-m-d'))->groupBy('month_key')->orderBy('month_key')->get()->getResultArray();
-            foreach ($rows as $row) {
-                if (isset($monthValues[$row['month_key']])) {
-                    $monthValues[$row['month_key']] = (float) $row['revenue'];
-                }
-            }
-            $hasEnough = count(array_filter($monthValues, static fn ($value) => $value > 0)) >= 3;
-            $average = $hasEnough ? array_sum(array_slice(array_values($monthValues), -3)) / 3 : null;
-            $labels = array_keys($monthValues);
-            $actual = array_values($monthValues);
-            $forecast = array_fill(0, count($labels), null);
-            if ($hasEnough) {
-                $forecast[count($labels) - 1] = $actual[count($actual) - 1];
-                $endMonth = new DateTimeImmutable('first day of this month');
-                for ($step = 1; $step <= 3; $step++) {
-                    $labels[] = $endMonth->modify('+' . $step . ' month')->format('Y-m');
-                    $actual[] = null;
-                    $forecast[] = round($average, 2);
-                }
-            }
-            $chartData = ['labels' => $labels, 'actual' => $actual, 'forecast' => $forecast, 'forecastAvailable' => $hasEnough];
+            $monthlyActivity = $db->table('stock_movements')->select('type, SUM(quantity) AS quantity')
+                ->where('created_at >=', date('Y-m-01 00:00:00'))->where('created_at <=', date('Y-m-d 23:59:59'))
+                ->groupBy('type')->orderBy('type')->get()->getResultArray();
         }
 
-        return $this->renderPage('Ringkasan gudang', 'dashboard/index', compact('stats', 'lowStockItems', 'recent', 'managerView', 'salesStats', 'chartData'));
+        return $this->renderPage('Ringkasan gudang', 'dashboard/index', compact('stats', 'lowStockItems', 'recent', 'managerView', 'monthlyActivity'));
     }
 }

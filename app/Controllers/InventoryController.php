@@ -25,7 +25,7 @@ class InventoryController extends BaseController
         if (ctype_digit((string) $userId)) {
             $builder->where('m.created_by', (int) $userId);
         }
-        if (in_array($type, ['inbound', 'outbound', 'sale', 'loan', 'return', 'transfer', 'adjustment'], true)) {
+        if (in_array($type, ['inbound', 'outbound', 'loan', 'return', 'transfer', 'adjustment'], true)) {
             $builder->where('m.type', $type);
         }
         if ($from !== '') {

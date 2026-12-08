@@ -1,12 +1,5 @@
 <?php
 
-if (! function_exists('rupiah')) {
-    function rupiah($amount): string
-    {
-        return 'Rp ' . number_format((float) $amount, 0, ',', '.');
-    }
-}
-
 if (! function_exists('role_label')) {
     function role_label(?string $role): string
     {
@@ -17,7 +10,7 @@ if (! function_exists('role_label')) {
 if (! function_exists('movement_label')) {
     function movement_label(?string $type): string
     {
-        return ['inbound' => 'Barang masuk', 'outbound' => 'Barang keluar', 'sale' => 'Penjualan', 'loan' => 'Peminjaman', 'return' => 'Pengembalian', 'transfer' => 'Perpindahan', 'adjustment' => 'Penyesuaian stok'][$type ?? ''] ?? 'Aktivitas';
+        return ['inbound' => 'Barang masuk', 'outbound' => 'Barang keluar', 'sale' => 'Barang keluar (riwayat lama)', 'loan' => 'Peminjaman', 'return' => 'Pengembalian', 'transfer' => 'Perpindahan', 'adjustment' => 'Penyesuaian stok'][$type ?? ''] ?? 'Aktivitas';
     }
 }
 
@@ -38,9 +31,9 @@ if (! function_exists('validation_errors_id')) {
             'name' => 'Nama', 'email' => 'Email', 'password' => 'Kata sandi', 'role' => 'Role',
             'description' => 'Keterangan', 'code' => 'Kode barang', 'category_id' => 'Kategori',
             'brand' => 'Merek', 'shoe_type' => 'Jenis sepatu', 'size' => 'Ukuran', 'unit' => 'Satuan',
-            'minimum_stock' => 'Batas stok minimum', 'selling_price' => 'Harga jual', 'product_id' => 'Barang',
+            'minimum_stock' => 'Batas stok minimum', 'product_id' => 'Barang',
             'quantity' => 'Jumlah', 'source' => 'Lokasi asal', 'destination' => 'Lokasi tujuan',
-            'sold_at' => 'Tanggal penjualan', 'borrower' => 'Nama peminjam', 'due_at' => 'Batas pengembalian',
+            'borrower' => 'Nama peminjam', 'due_at' => 'Batas pengembalian',
             'physical_stock' => 'Jumlah fisik', 'reason' => 'Alasan', 'review_note' => 'Catatan tinjauan',
         ];
         $errors = service('validation')->getErrors();

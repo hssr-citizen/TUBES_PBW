@@ -15,7 +15,8 @@ class RoleFilter implements FilterInterface
             $allowed = array_merge($allowed, explode(',', (string) $argument));
         }
 
-        if (in_array(session()->get('role'), $allowed, true)) {
+        $shieldUser = auth('session')->user();
+        if ($shieldUser && $allowed !== [] && $shieldUser->inGroup(...$allowed)) {
             return null;
         }
 

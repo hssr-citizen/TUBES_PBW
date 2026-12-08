@@ -1,5 +1,5 @@
 <?php $isEdit = is_array($product); ?>
-<section class="page-heading"><div><h2><?= $isEdit ? 'Ubah informasi barang' : 'Barang baru' ?></h2><p>Jumlah stok diubah melalui pencatatan barang masuk, keluar, penjualan, peminjaman, atau penyesuaian.</p></div></section>
+<section class="page-heading"><div><h2><?= $isEdit ? 'Ubah informasi barang' : 'Barang baru' ?></h2><p>Jumlah stok dicatat melalui barang masuk, keluar, peminjaman, atau penyesuaian.</p></div></section>
 <form class="form-card" method="post" action="<?= $isEdit ? site_url('app/products/' . $product['id']) : site_url('app/products') ?>">
     <?= csrf_field() ?>
     <div class="form-grid">
@@ -11,7 +11,6 @@
         <label>Ukuran<input name="size" maxlength="20" value="<?= esc(old('size', $product['size'] ?? '')) ?>" required placeholder="Contoh: 39"></label>
         <label>Satuan<input name="unit" maxlength="30" value="<?= esc(old('unit', $product['unit'] ?? 'pasang')) ?>" required placeholder="pasang"></label>
         <label>Batas stok minimum<input type="number" min="0" name="minimum_stock" value="<?= esc(old('minimum_stock', $product['minimum_stock'] ?? '5')) ?>" required></label>
-        <label>Harga jual satuan (Rp)<input type="number" min="0" step="0.01" name="selling_price" value="<?= esc(old('selling_price', $product['selling_price'] ?? '')) ?>" required placeholder="Contoh: 450000"></label>
         <?php if ($isEdit): ?><div class="metric-card"><small>Stok tercatat saat ini</small><strong><?= number_format((int) $product['stock']) ?> <?= esc($product['unit']) ?></strong></div><?php endif ?>
         <label class="full">Keterangan <span>Opsional</span><textarea name="description" maxlength="3000" placeholder="Catatan tambahan untuk tim gudang."><?= esc(old('description', $product['description'] ?? '')) ?></textarea></label>
     </div>

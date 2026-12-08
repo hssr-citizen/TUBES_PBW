@@ -17,14 +17,14 @@ class InventoryService
 
     public function recordMovement(int $productId, string $type, int $quantity, int $delta, int $userId, ?string $note = null, ?string $source = null, ?string $destination = null, ?string $referenceType = null, ?int $referenceId = null): int
     {
-        $allowed = ['inbound', 'outbound', 'sale', 'loan', 'return', 'transfer', 'adjustment'];
+        $allowed = ['inbound', 'outbound', 'loan', 'return', 'transfer', 'adjustment'];
         if (! in_array($type, $allowed, true) || $quantity < 1) {
             throw new InventoryException('Jenis transaksi atau jumlah barang tidak valid.');
         }
         if (($type === 'transfer' && $delta !== 0) || ($type === 'adjustment' && $delta === 0)) {
             throw new InventoryException('Perubahan stok tidak valid.');
         }
-        if (in_array($type, ['outbound', 'sale', 'loan'], true) && $delta >= 0) {
+        if (in_array($type, ['outbound', 'loan'], true) && $delta >= 0) {
             throw new InventoryException('Jenis transaksi ini harus mengurangi stok.');
         }
         if (in_array($type, ['inbound', 'return'], true) && $delta <= 0) {
@@ -69,39 +69,6 @@ class InventoryService
             }
             $this->db->transCommit();
             return $movementId;
-        } catch (Throwable $exception) {
-            $this->db->transRollback();
-            throw $exception;
-        }
-    }
-
-    public function createSale(int $productId, int $quantity, string $soldAt, ?string $note, int $userId): int
-    {
-        $this->db->transBegin();
-        try {
-            $product = $this->db->query('SELECT * FROM products WHERE id = ? AND is_active = 1 FOR UPDATE', [$productId])->getRowArray();
-            if (! $product) {
-                throw new InventoryException('Pilih barang yang masih aktif.');
-            }
-            $price = (float) $product['selling_price'];
-            $total = number_format($price * $quantity, 2, '.', '');
-            $this->db->table('sales')->insert([
-                'product_id' => $productId,
-                'sold_at' => $soldAt,
-                'quantity' => $quantity,
-                'unit_price' => number_format($price, 2, '.', ''),
-                'total' => $total,
-                'created_by' => $userId,
-                'note' => $note,
-                'created_at' => date('Y-m-d H:i:s'),
-            ]);
-            $saleId = (int) $this->db->insertID();
-            $this->recordMovement($productId, 'sale', $quantity, -$quantity, $userId, $note, null, null, 'sales', $saleId);
-            if ($this->db->transStatus() === false) {
-                throw new InventoryException('Penjualan tidak dapat disimpan.');
-            }
-            $this->db->transCommit();
-            return $saleId;
         } catch (Throwable $exception) {
             $this->db->transRollback();
             throw $exception;

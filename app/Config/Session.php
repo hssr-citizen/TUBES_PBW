@@ -90,7 +90,16 @@ class Session extends BaseConfig
      * when auto-regenerating the session ID. When set to FALSE, the data
      * will be later deleted by the garbage collector.
      */
-    public bool $regenerateDestroy = false;
+    public bool $regenerateDestroy = true;
+
+    public function __construct()
+    {
+        parent::__construct();
+
+        if (PHP_OS_FAMILY === 'Windows' && ENVIRONMENT === 'development' && $this->savePath === WRITEPATH . 'session') {
+            $this->savePath = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'inventaris-gudang-sepatu-' . substr(hash('sha256', ROOTPATH), 0, 12);
+        }
+    }
 
     /**
      * --------------------------------------------------------------------------

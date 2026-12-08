@@ -57,7 +57,6 @@ class CreateWarehouseTables extends Migration
             'size' => ['type' => 'VARCHAR', 'constraint' => 20],
             'unit' => ['type' => 'VARCHAR', 'constraint' => 30, 'default' => 'pasang'],
             'minimum_stock' => ['type' => 'INT', 'unsigned' => true, 'default' => 0],
-            'selling_price' => ['type' => 'DECIMAL', 'constraint' => '14,2', 'default' => 0],
             'stock' => ['type' => 'INT', 'unsigned' => true, 'default' => 0],
             'location_id' => ['type' => 'INT', 'unsigned' => true, 'null' => true],
             'description' => ['type' => 'TEXT', 'null' => true],
@@ -92,6 +91,7 @@ class CreateWarehouseTables extends Migration
         $this->forge->addKey('id', true);
         $this->forge->addKey(['product_id', 'created_at']);
         $this->forge->addKey(['type', 'created_at']);
+        $this->forge->addKey('created_at');
         $this->forge->addKey('created_by');
         $this->forge->addForeignKey('product_id', 'products', 'id', 'CASCADE', 'RESTRICT');
         $this->forge->addForeignKey('created_by', 'users', 'id', 'CASCADE', 'RESTRICT');
@@ -120,23 +120,6 @@ class CreateWarehouseTables extends Migration
         $this->forge->addField([
             'id' => ['type' => 'INT', 'unsigned' => true, 'auto_increment' => true],
             'product_id' => ['type' => 'INT', 'unsigned' => true],
-            'sold_at' => ['type' => 'DATE'],
-            'quantity' => ['type' => 'INT', 'unsigned' => true],
-            'unit_price' => ['type' => 'DECIMAL', 'constraint' => '14,2'],
-            'total' => ['type' => 'DECIMAL', 'constraint' => '14,2'],
-            'created_by' => ['type' => 'INT', 'unsigned' => true],
-            'note' => ['type' => 'TEXT', 'null' => true],
-            'created_at' => ['type' => 'DATETIME', 'null' => true],
-        ]);
-        $this->forge->addKey('id', true);
-        $this->forge->addKey(['sold_at', 'product_id']);
-        $this->forge->addForeignKey('product_id', 'products', 'id', 'CASCADE', 'RESTRICT');
-        $this->forge->addForeignKey('created_by', 'users', 'id', 'CASCADE', 'RESTRICT');
-        $this->forge->createTable('sales', true, ['ENGINE' => 'InnoDB', 'CHARSET' => 'utf8mb4', 'COLLATE' => 'utf8mb4_unicode_ci']);
-
-        $this->forge->addField([
-            'id' => ['type' => 'INT', 'unsigned' => true, 'auto_increment' => true],
-            'product_id' => ['type' => 'INT', 'unsigned' => true],
             'stock_before' => ['type' => 'INT', 'unsigned' => true],
             'physical_stock' => ['type' => 'INT', 'unsigned' => true],
             'difference' => ['type' => 'INT'],
@@ -160,7 +143,6 @@ class CreateWarehouseTables extends Migration
     public function down()
     {
         $this->forge->dropTable('adjustment_requests', true);
-        $this->forge->dropTable('sales', true);
         $this->forge->dropTable('loans', true);
         $this->forge->dropTable('stock_movements', true);
         $this->forge->dropTable('products', true);

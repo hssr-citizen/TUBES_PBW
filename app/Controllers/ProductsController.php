@@ -13,7 +13,6 @@ class ProductsController extends BaseController
         $db = Database::connect();
         $builder = $db->table('products')->select('products.*, categories.name AS category_name')
             ->select('(SELECT COUNT(*) FROM stock_movements sm WHERE sm.product_id = products.id) AS movement_count', false)
-            ->select('(SELECT COUNT(*) FROM sales s WHERE s.product_id = products.id) AS sales_count', false)
             ->select('(SELECT COUNT(*) FROM loans l WHERE l.product_id = products.id) AS loan_count', false)
             ->select('(SELECT COUNT(*) FROM adjustment_requests a WHERE a.product_id = products.id) AS adjustment_count', false)
             ->join('categories', 'categories.id = products.category_id');
@@ -77,7 +76,6 @@ class ProductsController extends BaseController
             'size' => 'required|max_length[20]',
             'unit' => 'required|max_length[30]',
             'minimum_stock' => 'required|is_natural',
-            'selling_price' => 'required|decimal|greater_than_equal_to[0]',
             'description' => 'permit_empty|max_length[3000]',
         ];
         if (! $this->validate($rules)) {
@@ -106,7 +104,6 @@ class ProductsController extends BaseController
             'size' => trim((string) $this->request->getPost('size')),
             'unit' => trim((string) $this->request->getPost('unit')),
             'minimum_stock' => (int) $this->request->getPost('minimum_stock'),
-            'selling_price' => (float) $this->request->getPost('selling_price'),
             'description' => trim((string) $this->request->getPost('description')) ?: null,
         ];
         if ($id) {
@@ -138,7 +135,6 @@ class ProductsController extends BaseController
         }
         $db = Database::connect();
         $hasHistory = $db->table('stock_movements')->where('product_id', $id)->countAllResults()
-            + $db->table('sales')->where('product_id', $id)->countAllResults()
             + $db->table('loans')->where('product_id', $id)->countAllResults()
             + $db->table('adjustment_requests')->where('product_id', $id)->countAllResults();
         if ($hasHistory > 0 || (int) $product['stock'] > 0) {

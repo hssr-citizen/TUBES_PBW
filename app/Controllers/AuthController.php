@@ -8,7 +8,7 @@ class AuthController extends BaseController
 {
     public function index()
     {
-        if (session()->get('user_id')) {
+        if (auth('session')->loggedIn()) {
             return redirect()->to(site_url('app'));
         }
 
@@ -18,31 +18,56 @@ class AuthController extends BaseController
 
     public function login()
     {
-        $rules = ['email' => 'required|valid_email', 'password' => 'required'];
+        $email = strtolower(trim((string) $this->request->getPost('email')));
+        $ipKey = hash('sha256', (string) $this->request->getIPAddress());
+        $accountKey = hash('sha256', $ipKey . ':' . $email);
+        $throttler = service('throttler');
+        if (! $throttler->check('login-ip-' . $ipKey, 30, 60) || ! $throttler->check('login-account-' . $accountKey, 8, 60)) {
+            return redirect()->back()->with('error', 'Terlalu banyak percobaan masuk. Coba lagi dalam satu menit.');
+        }
+
+        $rules = ['email' => 'required|valid_email|max_length[190]', 'password' => 'required|max_length[256]'];
         if (! $this->validate($rules)) {
-            return redirect()->back()->withInput()->with('errors', validation_errors_id());
+            return redirect()->back()->with('errors', validation_errors_id());
         }
 
-        $user = (new UserModel())->where('email', trim((string) $this->request->getPost('email')))->first();
-        if (! $user || ! (int) $user['is_active'] || ! password_verify((string) $this->request->getPost('password'), $user['password_hash'])) {
-            return redirect()->back()->withInput()->with('error', 'Email atau kata sandi belum sesuai.');
-        }
-
-        session()->regenerate(true);
-        session()->set([
-            'user_id' => (int) $user['id'],
-            'user_name' => $user['name'],
-            'user_email' => $user['email'],
-            'role' => $user['role'],
+        $model = new UserModel();
+        $businessUser = $model->where('email', $email)->first();
+        $result = auth('session')->attempt([
+            'email'    => $email,
+            'password' => (string) $this->request->getPost('password'),
         ]);
-        (new UserModel())->update((int) $user['id'], ['last_login' => date('Y-m-d H:i:s')]);
+        if (! $result->isOK()) {
+            return redirect()->back()->with('error', 'Email atau kata sandi belum sesuai.');
+        }
 
-        return redirect()->to(site_url('app'))->with('success', 'Selamat datang, ' . $user['name'] . '.');
+        $shieldUser = auth('session')->user();
+        if (! $businessUser || ! (int) $businessUser['is_active'] || ! $shieldUser
+            || (int) $shieldUser->id !== (int) $businessUser['id'] || ! (bool) $shieldUser->active) {
+            auth('session')->logout();
+            return redirect()->back()->with('error', 'Email atau kata sandi belum sesuai.');
+        }
+
+        session()->set([
+            'user_id'    => (int) $businessUser['id'],
+            'user_name'  => $businessUser['name'],
+            'user_email' => $businessUser['email'],
+            'role'       => $businessUser['role'],
+        ]);
+
+        $updates = ['last_login' => date('Y-m-d H:i:s')];
+        $identity = $shieldUser->getEmailIdentity();
+        if ($identity && is_string($identity->secret2) && $identity->secret2 !== '') {
+            $updates['password_hash'] = $identity->secret2;
+        }
+        $model->update((int) $businessUser['id'], $updates);
+
+        return redirect()->to(site_url('app'))->with('success', 'Selamat datang, ' . $businessUser['name'] . '.');
     }
 
     public function logout()
     {
-        session()->destroy();
+        auth('session')->logout();
         return redirect()->to(site_url('login'))->with('success', 'Anda telah keluar dari aplikasi.');
     }
 }

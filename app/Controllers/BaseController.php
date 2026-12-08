@@ -48,7 +48,7 @@ abstract class BaseController extends Controller
         // $this->session = service('session');
     }
 
-    protected function renderPage(string $title, string $page, array $data = [])
+    protected function renderPage(string $title, string $page, array $data = [], array $assets = [])
     {
         helper('inventory');
         $data['pendingAdjustments'] = Database::connect()->table('adjustment_requests')->where('status', 'pending')->countAllResults();
@@ -62,6 +62,8 @@ abstract class BaseController extends Controller
                 'role' => session()->get('role'),
             ],
             'pendingAdjustments' => $data['pendingAdjustments'],
+            'pageStyles' => $assets['styles'] ?? [],
+            'pageScripts' => $assets['scripts'] ?? [],
         ]);
     }
 }

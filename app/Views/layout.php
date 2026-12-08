@@ -6,6 +6,8 @@
     <title><?= esc($title) ?> · Gudang Sepatu</title>
     <link rel="stylesheet" href="<?= base_url('assets/css/app.css') ?>">
     <link rel="stylesheet" href="<?= base_url('assets/css/details.css') ?>">
+    <link rel="stylesheet" href="<?= base_url('assets/css/security.css') ?>">
+    <?php foreach ($pageStyles ?? [] as $stylesheet): ?><link rel="stylesheet" href="<?= esc(base_url($stylesheet), 'attr') ?>"><?php endforeach ?>
 </head>
 <body>
 <?php $currentPath = trim(uri_string(), '/'); $isActive = static fn (string $prefix): string => ($currentPath === $prefix || ($prefix !== 'app' && str_starts_with($currentPath, $prefix . '/'))) ? ' active' : ''; ?>
@@ -15,15 +17,14 @@
         <nav class="main-nav" aria-label="Menu utama">
             <p class="nav-label">MENU UTAMA</p>
             <a href="<?= site_url('app') ?>" class="nav-link<?= $currentPath === 'app' ? ' active' : '' ?>"><span class="nav-icon">⌂</span> Ringkasan</a>
-            <a href="<?= site_url('app/products') ?>" class="nav-link<?= $isActive('app/products') ?>"><span class="nav-icon">▣</span> Barang</a>
+            <a href="<?= site_url('app/products') ?>" class="nav-link<?= $isActive('app/products') ?>"><span class="nav-icon">□</span> Barang</a>
             <a href="<?= site_url('app/categories') ?>" class="nav-link<?= $isActive('app/categories') ?>"><span class="nav-icon">▤</span> Kategori</a>
             <a href="<?= site_url('app/stock') ?>" class="nav-link<?= $isActive('app/stock') ?>"><span class="nav-icon">⇄</span> Pergerakan stok</a>
-            <a href="<?= site_url('app/sales') ?>" class="nav-link<?= $isActive('app/sales') ?>"><span class="nav-icon">◉</span> Penjualan</a>
             <a href="<?= site_url('app/loans') ?>" class="nav-link<?= $isActive('app/loans') ?>"><span class="nav-icon">↗</span> Peminjaman</a>
-            <a href="<?= site_url('app/adjustments') ?>" class="nav-link<?= $isActive('app/adjustments') ?>"><span class="nav-icon">✓</span> Pemeriksaan stok<?php if (in_array($currentUser['role'] ?? '', ['manager','owner'], true) && (int) $pendingAdjustments > 0): ?><span class="nav-count"><?= (int) $pendingAdjustments ?></span><?php endif ?></a>
+            <a href="<?= site_url('app/adjustments') ?>" class="nav-link<?= $isActive('app/adjustments') ?>"><span class="nav-icon">✓</span> Pemeriksaan stok<?php if (in_array($currentUser['role'] ?? '', ['manager', 'owner'], true) && (int) $pendingAdjustments > 0): ?><span class="nav-count"><?= (int) $pendingAdjustments ?></span><?php endif ?></a>
             <?php if (in_array($currentUser['role'] ?? '', ['manager', 'owner'], true)): ?>
                 <p class="nav-label nav-gap">PENGELOLAAN</p>
-                <a href="<?= site_url('app/reports') ?>" class="nav-link<?= $isActive('app/reports') ?>"><span class="nav-icon">▥</span> Laporan penjualan</a>
+                <a href="<?= site_url('app/reports') ?>" class="nav-link<?= $isActive('app/reports') ?>"><span class="nav-icon">▥</span> Laporan stok</a>
             <?php endif ?>
             <?php if (($currentUser['role'] ?? '') === 'owner'): ?>
                 <a href="<?= site_url('app/users') ?>" class="nav-link<?= $isActive('app/users') ?>"><span class="nav-icon">♙</span> Pengguna</a>
@@ -42,9 +43,10 @@
             <?php $errors = session()->getFlashdata('errors'); if (is_array($errors) && $errors !== []): ?><div class="alert alert-error" role="alert"><strong>Periksa kembali isian berikut:</strong><ul><?php foreach ($errors as $message): ?><li><?= esc($message) ?></li><?php endforeach ?></ul></div><?php endif ?>
             <?= $content ?>
         </div>
-        <footer class="footer-note">Gudang Sepatu <span>•</span> Data dan aktivitas dapat ditelusuri dari riwayat stok.</footer>
+        <footer class="footer-note">Gudang Sepatu <span>·</span> Data dan aktivitas dapat ditelusuri dari riwayat stok.</footer>
     </main>
 </div>
-<script src="<?= base_url('assets/js/charts.js') ?>"></script>
+<script src="<?= base_url('assets/js/app.js') ?>" defer></script>
+<?php foreach ($pageScripts ?? [] as $script): ?><script src="<?= esc(base_url($script), 'attr') ?>" defer></script><?php endforeach ?>
 </body>
 </html>

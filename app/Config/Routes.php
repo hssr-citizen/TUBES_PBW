@@ -46,12 +46,6 @@ $routes->group('app', ['filter' => 'auth'], static function ($routes): void {
         $routes->post('transfer', 'InventoryController::transfer');
     });
 
-    $routes->group('sales', ['filter' => 'role:staff,manager,owner'], static function ($routes): void {
-        $routes->get('/', 'SalesController::index');
-        $routes->get('new', 'SalesController::new');
-        $routes->post('/', 'SalesController::create');
-    });
-
     $routes->group('loans', ['filter' => 'role:staff,manager,owner'], static function ($routes): void {
         $routes->get('/', 'LoansController::index');
         $routes->get('new', 'LoansController::new');
@@ -66,6 +60,7 @@ $routes->group('app', ['filter' => 'auth'], static function ($routes): void {
         $routes->post('(:num)/approve', 'AdjustmentsController::approve/$1', ['filter' => 'role:manager,owner']);
         $routes->post('(:num)/reject', 'AdjustmentsController::reject/$1', ['filter' => 'role:manager,owner']);
     });
+
 
     $routes->get('reports', 'ReportsController::index', ['filter' => 'role:manager,owner']);
     $routes->get('users', 'UsersController::index', ['filter' => 'role:owner']);

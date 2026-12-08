@@ -1,5 +1,5 @@
 <?php $isEdit = is_array($category); ?>
-<section class="page-heading"><div><h2><?= $isEdit ? 'Ubah informasi kategori' : 'Kategori baru' ?></h2><p>Nama kategori yang jelas membantu Manajer dan Owner membaca komposisi penjualan.</p></div></section>
+<section class="page-heading"><div><h2><?= $isEdit ? 'Ubah informasi kategori' : 'Kategori baru' ?></h2><p>Nama kategori yang jelas membantu tim membaca stok barang.</p></div></section>
 <form class="form-card" method="post" action="<?= $isEdit ? site_url('app/categories/' . $category['id']) : site_url('app/categories') ?>">
     <?= csrf_field() ?>
     <div class="form-grid">
