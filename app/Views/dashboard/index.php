@@ -11,19 +11,30 @@
 
 <?php if ($managerView): ?>
 <section class="panel manager-activity">
-    <div class="panel-header"><div><h3><?= session()->get('role') === 'owner' ? 'Grafik pergerakan stok bulan ini' : 'Pergerakan stok bulan ini' ?></h3><p>Jumlah unit per jenis aktivitas sejak awal bulan.</p></div><a class="button button-secondary button-small" href="<?= site_url('app/reports') ?>">Buka laporan →</a></div>
-    <?php if (session()->get('role') === 'owner'): ?>
-        <?php $maxActivity = max(1, ...array_map(static fn ($activity): int => (int) $activity['quantity'], $monthlyActivity ?: [['quantity' => 0]])); ?>
-        <div class="owner-bar-chart" role="img" aria-label="Grafik jumlah unit per jenis aktivitas stok bulan ini">
-            <?php if ($monthlyActivity === []): ?><p class="empty-state">Belum ada pergerakan stok bulan ini.</p><?php endif ?>
-            <?php foreach ($monthlyActivity as $activity): $quantity = (int) $activity['quantity']; $width = max(2, (int) round($quantity / $maxActivity * 100)); ?>
-                <div class="owner-bar-row"><span class="owner-bar-label"><?= esc(movement_label($activity['type'])) ?></span><span class="owner-bar-track"><span class="owner-bar-fill" style="width: <?= $width ?>%"></span></span><strong class="owner-bar-value"><?= number_format($quantity) ?></strong></div>
-            <?php endforeach ?>
-        </div>
+    <div class="panel-header"><div><h3>Grafik pergerakan stok bulan ini</h3><p>Jumlah unit menurut jenis aktivitas sejak awal bulan.</p></div><a class="button button-secondary button-small" href="<?= site_url('app/reports') ?>">Buka laporan →</a></div>
+    <?php if ($monthlyActivity === []): ?>
+        <p class="empty-state stock-chart-empty">Belum ada pergerakan stok bulan ini.</p>
     <?php else: ?>
-        <div class="activity-summary">
-            <?php if ($monthlyActivity === []): ?><p class="empty-state">Belum ada pergerakan stok bulan ini.</p><?php endif ?>
-            <?php foreach ($monthlyActivity as $activity): ?><div class="activity-summary-item"><span><?= esc(movement_label($activity['type'])) ?></span><strong><?= number_format((int) $activity['quantity']) ?></strong></div><?php endforeach ?>
+        <?php $maxActivity = max(1, ...array_map(static fn ($activity): int => (int) $activity['quantity'], $monthlyActivity)); $columnCount = count($monthlyActivity); ?>
+        <div class="stock-chart-scroll">
+            <div class="stock-chart" role="img" aria-label="Grafik kolom jumlah unit per jenis aktivitas stok bulan ini" style="--bar-count: <?= $columnCount ?>; min-width: <?= 54 + ($columnCount * 72) ?>px">
+                <div class="stock-chart-y-axis" aria-hidden="true">
+                    <?php for ($tick = 4; $tick >= 0; $tick--): ?><span><?= number_format((int) round($maxActivity * $tick / 4)) ?></span><?php endfor ?>
+                </div>
+                <div class="stock-chart-main">
+                    <div class="stock-chart-plot">
+                        <?php foreach ($monthlyActivity as $activity): $quantity = (int) $activity['quantity']; $height = max(2, (int) round($quantity / $maxActivity * 100)); $label = movement_label($activity['type']); ?>
+                            <div class="stock-chart-column" title="<?= esc($label . ': ' . number_format($quantity) . ' unit', 'attr') ?>">
+                                <span class="stock-chart-value" style="--bar-height: <?= $height ?>%"><?= number_format($quantity) ?></span>
+                                <span class="stock-chart-bar" style="height: <?= $height ?>%"></span>
+                            </div>
+                        <?php endforeach ?>
+                    </div>
+                    <div class="stock-chart-labels" aria-hidden="true">
+                        <?php foreach ($monthlyActivity as $activity): ?><span><?= esc(movement_label($activity['type'])) ?></span><?php endforeach ?>
+                    </div>
+                </div>
+            </div>
         </div>
     <?php endif ?>
 </section>
@@ -41,7 +52,10 @@
             <?php if ($lowStockItems === []): ?><div class="empty-state">Semua barang aktif memiliki stok yang cukup.</div><?php else: ?>
                 <?php foreach ($lowStockItems as $item): ?><div class="low-stock-row"><div><strong><?= esc($item['name']) ?></strong><small><?= esc($item['code']) ?> · minimum <?= number_format((int) $item['minimum_stock']) ?></small></div><span class="badge <?= (int) $item['stock'] === 0 ? 'badge-danger' : 'badge-warning' ?>"><?= number_format((int) $item['stock']) ?> tersisa</span></div><?php endforeach ?>
             <?php endif ?>
-            <div class="quick-links quick-links-spaced"><a class="quick-link" href="<?= site_url('app/stock/new') ?>">＋ Catat stok</a><a class="quick-link" href="<?= site_url('app/adjustments/new') ?>">▣ Periksa stok fisik</a></div>
+            <div class="quick-links quick-links-spaced">
+                <a class="quick-link" href="<?= site_url('app/stock/new') ?>"><?= session()->get('role') === 'staff' ? '＋ Ajukan perubahan stok' : '＋ Catat stok' ?></a>
+                <a class="quick-link" href="<?= site_url('app/adjustments/new') ?>">▣ Periksa stok fisik</a>
+            </div>
         </div>
     </article>
 </section>

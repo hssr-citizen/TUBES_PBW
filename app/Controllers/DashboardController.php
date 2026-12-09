@@ -15,7 +15,8 @@ class DashboardController extends BaseController
             'stock' => (int) ($db->table('products')->selectSum('stock', 'total')->get()->getRowArray()['total'] ?? 0),
             'low_stock' => $db->table('products')->where('is_active', 1)->where('stock <= minimum_stock', null, false)->countAllResults(),
             'loans' => $db->table('loans')->where('status', 'borrowed')->countAllResults(),
-            'adjustments' => $db->table('adjustment_requests')->where('status', 'pending')->countAllResults(),
+            'adjustments' => $db->table('adjustment_requests')->where('status', 'pending')->countAllResults()
+                + $db->table('stock_change_requests')->where('status', 'pending')->countAllResults(),
         ];
         $lowStockItems = $db->table('products')->select('id, code, name, stock, minimum_stock')->where('is_active', 1)->where('stock <= minimum_stock', null, false)->orderBy('stock', 'ASC')->limit(5)->get()->getResultArray();
         $recent = $db->table('stock_movements m')->select('m.*, p.code, p.name AS product_name, u.name AS user_name')->join('products p', 'p.id = m.product_id')->join('users u', 'u.id = m.created_by')->orderBy('m.created_at', 'DESC')->limit(7)->get()->getResultArray();

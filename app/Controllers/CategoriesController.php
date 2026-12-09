@@ -15,7 +15,10 @@ class CategoriesController extends BaseController
         foreach ($categories as &$category) {
             $category['product_count'] = $db->table('products')->where('category_id', $category['id'])->countAllResults();
         }
-        return $this->renderPage('Kategori barang', 'categories/index', ['categories' => $categories]);
+        return $this->renderPage('Kategori barang', 'categories/index', [
+            'categories' => $categories,
+            'canManage' => in_array(session()->get('role'), ['manager', 'owner'], true),
+        ]);
     }
 
     public function new()

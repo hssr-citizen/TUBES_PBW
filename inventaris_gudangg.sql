@@ -140,7 +140,8 @@ INSERT INTO `migrations` (`id`, `version`, `class`, `group`, `namespace`, `time`
 (4, '2021-07-04-041948', 'CodeIgniter\\Settings\\Database\\Migrations\\CreateSettingsTable', 'default', 'CodeIgniter\\Settings', 1795776740, 3),
 (5, '2021-11-14-143905', 'CodeIgniter\\Settings\\Database\\Migrations\\AddContextColumn', 'default', 'CodeIgniter\\Settings', 1795776740, 3),
 (6, '2026-07-20-181246', 'CodeIgniter\\Settings\\Database\\Migrations\\ConvertSqlsrvValueColumn', 'default', 'CodeIgniter\\Settings', 1795776740, 3),
-(7, '2026-11-27-000003', 'App\\Database\\Migrations\\SyncUsersToShield', 'default', 'App', 1795776740, 3);
+(7, '2026-11-27-000003', 'App\\Database\\Migrations\\SyncUsersToShield', 'default', 'App', 1795776740, 3),
+(8, '2026-12-09-000004', 'App\\Database\\Migrations\\CreateStockChangeRequests', 'default', 'App', 1796790000, 4);
 
 -- --------------------------------------------------------
 
@@ -665,7 +666,7 @@ ALTER TABLE `locations`
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` bigint UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `products`
@@ -789,6 +790,41 @@ ALTER TABLE `shield_remember_tokens`
 ALTER TABLE `stock_movements`
   ADD CONSTRAINT `stock_movements_created_by_foreign` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE,
   ADD CONSTRAINT `stock_movements_product_id_foreign` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `stock_change_requests`
+--
+
+CREATE TABLE `stock_change_requests` (
+  `id` int UNSIGNED NOT NULL AUTO_INCREMENT,
+  `product_id` int UNSIGNED NOT NULL,
+  `type` varchar(24) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `quantity` int UNSIGNED NOT NULL,
+  `source_location` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `destination_location` varchar(100) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `borrower` varchar(140) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `due_at` date DEFAULT NULL,
+  `loan_id` int UNSIGNED DEFAULT NULL,
+  `note` text COLLATE utf8mb4_unicode_ci,
+  `status` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pending',
+  `submitted_by` int UNSIGNED NOT NULL,
+  `reviewed_by` int UNSIGNED DEFAULT NULL,
+  `reviewed_at` datetime DEFAULT NULL,
+  `review_note` text COLLATE utf8mb4_unicode_ci,
+  `created_at` datetime DEFAULT NULL,
+  `updated_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  KEY `stock_change_requests_status_created_at_index` (`status`,`created_at`),
+  KEY `stock_change_requests_loan_id_status_index` (`loan_id`,`status`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+ALTER TABLE `stock_change_requests`
+  ADD CONSTRAINT `stock_change_requests_product_id_foreign` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  ADD CONSTRAINT `stock_change_requests_loan_id_foreign` FOREIGN KEY (`loan_id`) REFERENCES `loans` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  ADD CONSTRAINT `stock_change_requests_submitted_by_foreign` FOREIGN KEY (`submitted_by`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE,
+  ADD CONSTRAINT `stock_change_requests_reviewed_by_foreign` FOREIGN KEY (`reviewed_by`) REFERENCES `users` (`id`) ON DELETE SET NULL ON UPDATE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

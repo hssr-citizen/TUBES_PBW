@@ -39,12 +39,16 @@ class InventoryController extends BaseController
             'products' => (new ProductModel())->orderBy('name')->findAll(),
             'users' => $db->table('users')->select('id, name')->orderBy('name')->get()->getResultArray(),
             'filters' => compact('productId', 'userId', 'type', 'from', 'to'),
+            'canManage' => in_array(session()->get('role'), ['manager', 'owner'], true),
         ]);
     }
 
     public function new()
     {
-        return $this->renderPage('Catat perubahan stok', 'stock/form', ['products' => (new ProductModel())->where('is_active', 1)->orderBy('name')->findAll()]);
+        return $this->renderPage('Catat perubahan stok', 'stock/form', [
+            'products' => (new ProductModel())->where('is_active', 1)->orderBy('name')->findAll(),
+            'canManage' => in_array(session()->get('role'), ['manager', 'owner'], true),
+        ]);
     }
 
     public function inbound()
@@ -78,7 +82,24 @@ class InventoryController extends BaseController
     {
         $quantity = (int) $this->request->getPost('quantity');
         try {
-            (new InventoryService())->recordMovement(
+            $inventory = new InventoryService();
+            if (session()->get('role') === 'staff') {
+                $inventory->requestStockChange(
+                    $type,
+                    (int) $this->request->getPost('product_id'),
+                    $quantity,
+                    (int) session()->get('user_id'),
+                    trim((string) $this->request->getPost('source')) ?: null,
+                    trim((string) $this->request->getPost('destination')) ?: null,
+                    null,
+                    null,
+                    null,
+                    trim((string) $this->request->getPost('note')) ?: null
+                );
+                return redirect()->to(site_url('app/adjustments'))->with('success', 'Pengajuan tersimpan dan menunggu persetujuan Manager atau Owner. Stok belum berubah.');
+            }
+
+            $inventory->recordMovement(
                 (int) $this->request->getPost('product_id'),
                 $type,
                 $quantity,

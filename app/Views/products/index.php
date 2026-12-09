@@ -1,8 +1,8 @@
 <section class="page-heading">
     <div><h2>Daftar barang</h2><p>Informasi ukuran dan jumlah stok aktif di gudang.</p></div>
-    <div class="page-heading-actions">
+    <?php if ($canManage): ?><div class="page-heading-actions">
         <a class="button button-primary" href="<?= site_url('app/products/new') ?>">+ Tambah barang</a>
-    </div>
+    </div><?php endif ?>
 </section>
 <form class="filters" method="get" action="<?= site_url('app/products') ?>">
     <label>Cari barang<input type="search" name="q" value="<?= esc($filters['q']) ?>" placeholder="Kode, nama, atau merek"></label>
@@ -11,7 +11,7 @@
     <div class="filter-actions"><button class="button button-primary" type="submit">Terapkan</button><a class="button button-secondary" href="<?= site_url('app/products') ?>">Atur ulang</a></div>
 </form>
 <section class="product-grid" aria-label="Katalog barang">
-    <?php if ($products === []): ?><div class="empty-state product-empty">Barang tidak ditemukan. Ubah pencarian atau tambahkan barang baru.</div><?php endif ?>
+    <?php if ($products === []): ?><div class="empty-state product-empty">Barang tidak ditemukan. Ubah pencarian<?= $canManage ? ' atau tambahkan barang baru' : '' ?>.</div><?php endif ?>
     <?php foreach ($products as $product): ?>
         <?php
             $hasHistory = (int) $product['movement_count'] + (int) $product['loan_count'] + (int) $product['adjustment_count'] > 0;
@@ -41,11 +41,11 @@
                     <div><small>Stok tercatat</small><strong><?= number_format((int) $product['stock']) ?> <?= esc($product['unit']) ?></strong></div>
                     <div><small>Batas minimum</small><strong><?= number_format((int) $product['minimum_stock']) ?></strong></div>
                 </div>
-                <div class="action-row product-card-actions">
+                <?php if ($canManage): ?><div class="action-row product-card-actions">
                     <a class="button button-secondary button-small" href="<?= site_url('app/products/' . $product['id'] . '/edit') ?>">Ubah</a>
                     <form method="post" action="<?= site_url('app/products/' . $product['id'] . '/status') ?>"><?= csrf_field() ?><button class="button button-small <?= $product['is_active'] ? 'button-danger' : 'button-secondary' ?>" type="submit"><?= $product['is_active'] ? 'Nonaktifkan' : 'Aktifkan' ?></button></form>
                     <form method="post" action="<?= site_url('app/products/' . $product['id'] . '/delete') ?>" data-confirm="Hapus barang ini? Barang yang masih memiliki stok atau riwayat transaksi tidak dapat dihapus."><?= csrf_field() ?><button class="button button-danger button-small" type="submit">Hapus</button></form>
-                </div>
+                </div><?php endif ?>
             </div>
         </article>
     <?php endforeach ?>

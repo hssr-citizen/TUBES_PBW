@@ -129,6 +129,74 @@ class InventoryService
         }
     }
 
+    public function requestStockChange(string $type, int $productId, int $quantity, int $userId, ?string $source = null, ?string $destination = null, ?string $borrower = null, ?string $dueAt = null, ?int $loanId = null, ?string $note = null): int
+    {
+        if (! in_array($type, ['inbound', 'outbound', 'transfer', 'loan', 'return'], true)) {
+            throw new InventoryException('Jenis pengajuan stok tidak valid.');
+        }
+
+        $this->db->transBegin();
+        try {
+            if ($type === 'return') {
+                if (! $loanId) {
+                    throw new InventoryException('Pilih peminjaman yang akan dikembalikan.');
+                }
+                $loan = $this->db->query('SELECT id, product_id, quantity, status FROM loans WHERE id = ? FOR UPDATE', [$loanId])->getRowArray();
+                if (! $loan || $loan['status'] !== 'borrowed') {
+                    throw new InventoryException('Peminjaman sudah dikembalikan atau tidak ditemukan.');
+                }
+                if ($this->db->table('stock_change_requests')->where('loan_id', $loanId)->where('type', 'return')->where('status', 'pending')->countAllResults() > 0) {
+                    throw new InventoryException('Pengajuan pengembalian untuk peminjaman ini masih menunggu tinjauan.');
+                }
+                $productId = (int) $loan['product_id'];
+                $quantity = (int) $loan['quantity'];
+            } else {
+                if ($productId < 1 || $quantity < 1) {
+                    throw new InventoryException('Pilih barang dan jumlah yang valid.');
+                }
+                $product = $this->db->query('SELECT id, stock FROM products WHERE id = ? AND is_active = 1 FOR UPDATE', [$productId])->getRowArray();
+                if (! $product) {
+                    throw new InventoryException('Pilih barang yang masih aktif.');
+                }
+                if (in_array($type, ['outbound', 'loan'], true) && (int) $product['stock'] < $quantity) {
+                    throw new InventoryException('Stok tidak cukup. Stok saat ini: ' . (int) $product['stock'] . '.');
+                }
+                if ($type === 'transfer' && (! $source || ! $destination || $source === $destination)) {
+                    throw new InventoryException('Lokasi asal dan tujuan harus berbeda.');
+                }
+                if ($type === 'loan' && (! $borrower || ! $dueAt || $dueAt < date('Y-m-d'))) {
+                    throw new InventoryException('Nama peminjam dan batas pengembalian harus valid.');
+                }
+            }
+
+            $now = date('Y-m-d H:i:s');
+            $this->db->table('stock_change_requests')->insert([
+                'product_id' => $productId,
+                'type' => $type,
+                'quantity' => $quantity,
+                'source_location' => $source,
+                'destination_location' => $destination,
+                'borrower' => $borrower,
+                'due_at' => $dueAt,
+                'loan_id' => $loanId,
+                'note' => $note,
+                'status' => 'pending',
+                'submitted_by' => $userId,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ]);
+            $requestId = (int) $this->db->insertID();
+            if ($this->db->transStatus() === false) {
+                throw new InventoryException('Pengajuan perubahan stok tidak dapat disimpan.');
+            }
+            $this->db->transCommit();
+            return $requestId;
+        } catch (Throwable $exception) {
+            $this->db->transRollback();
+            throw $exception;
+        }
+    }
+
     public function requestAdjustment(int $productId, int $physicalStock, string $reason, int $userId): int
     {
         $this->db->transBegin();
@@ -170,6 +238,11 @@ class InventoryService
     {
         $this->db->transBegin();
         try {
+            $reviewer = $this->db->query('SELECT role FROM users WHERE id = ? FOR UPDATE', [$reviewerId])->getRowArray();
+            if (! $reviewer || ! in_array($reviewer['role'], ['manager', 'owner'], true)) {
+                throw new InventoryException('Hanya Manajer atau Owner yang dapat meninjau pengajuan.');
+            }
+
             $request = $this->db->query('SELECT * FROM adjustment_requests WHERE id = ? FOR UPDATE', [$requestId])->getRowArray();
             if (! $request || $request['status'] !== 'pending') {
                 throw new InventoryException('Pengajuan sudah ditinjau atau tidak ditemukan.');
@@ -193,6 +266,70 @@ class InventoryService
             ]);
             if ($this->db->transStatus() === false) {
                 throw new InventoryException('Keputusan penyesuaian tidak dapat disimpan.');
+            }
+            $this->db->transCommit();
+        } catch (Throwable $exception) {
+            $this->db->transRollback();
+            throw $exception;
+        }
+    }
+
+    public function reviewStockChange(int $requestId, int $reviewerId, bool $approve, ?string $reviewNote): void
+    {
+        $this->db->transBegin();
+        try {
+            $reviewer = $this->db->query('SELECT role FROM users WHERE id = ? FOR UPDATE', [$reviewerId])->getRowArray();
+            if (! $reviewer || ! in_array($reviewer['role'], ['manager', 'owner'], true)) {
+                throw new InventoryException('Hanya Manajer atau Owner yang dapat meninjau pengajuan.');
+            }
+
+            $request = $this->db->query('SELECT * FROM stock_change_requests WHERE id = ? FOR UPDATE', [$requestId])->getRowArray();
+            if (! $request || $request['status'] !== 'pending') {
+                throw new InventoryException('Pengajuan sudah ditinjau atau tidak ditemukan.');
+            }
+
+            if ($approve) {
+                $productId = (int) $request['product_id'];
+                $quantity = (int) $request['quantity'];
+                $note = $reviewNote ?: $request['note'];
+                if ($request['type'] !== 'return') {
+                    $product = $this->db->query('SELECT is_active FROM products WHERE id = ? FOR UPDATE', [$productId])->getRowArray();
+                    if (! $product || (int) $product['is_active'] !== 1) {
+                        throw new InventoryException('Barang sudah tidak aktif atau tidak ditemukan. Pengajuan tidak dapat disetujui.');
+                    }
+                }
+                switch ($request['type']) {
+                    case 'inbound':
+                    case 'outbound':
+                        $delta = $request['type'] === 'inbound' ? $quantity : -$quantity;
+                        $this->recordMovement($productId, $request['type'], $quantity, $delta, $reviewerId, $note, $request['source_location'], $request['destination_location'], 'stock_change_requests', $requestId);
+                        break;
+                    case 'transfer':
+                        $this->recordMovement($productId, 'transfer', $quantity, 0, $reviewerId, $note, $request['source_location'], $request['destination_location'], 'stock_change_requests', $requestId);
+                        break;
+                    case 'loan':
+                        $this->createLoan($productId, $quantity, (string) $request['borrower'], (string) $request['due_at'], $note, $reviewerId);
+                        break;
+                    case 'return':
+                        $this->returnLoan((int) $request['loan_id'], $reviewerId, $note);
+                        break;
+                    default:
+                        throw new InventoryException('Jenis pengajuan tidak dapat diproses.');
+                }
+                $status = 'approved';
+            } else {
+                $status = 'rejected';
+            }
+
+            $this->db->table('stock_change_requests')->where('id', $requestId)->update([
+                'status' => $status,
+                'reviewed_by' => $reviewerId,
+                'reviewed_at' => date('Y-m-d H:i:s'),
+                'review_note' => $reviewNote,
+                'updated_at' => date('Y-m-d H:i:s'),
+            ]);
+            if ($this->db->transStatus() === false) {
+                throw new InventoryException('Keputusan pengajuan stok tidak dapat disimpan.');
             }
             $this->db->transCommit();
         } catch (Throwable $exception) {

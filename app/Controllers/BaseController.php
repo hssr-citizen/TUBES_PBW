@@ -51,7 +51,9 @@ abstract class BaseController extends Controller
     protected function renderPage(string $title, string $page, array $data = [], array $assets = [])
     {
         helper('inventory');
-        $data['pendingAdjustments'] = Database::connect()->table('adjustment_requests')->where('status', 'pending')->countAllResults();
+        $db = Database::connect();
+        $data['pendingAdjustments'] = $db->table('adjustment_requests')->where('status', 'pending')->countAllResults()
+            + $db->table('stock_change_requests')->where('status', 'pending')->countAllResults();
         return view('layout', [
             'title' => $title,
             'content' => view($page, $data),

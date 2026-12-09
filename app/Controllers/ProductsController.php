@@ -47,6 +47,7 @@ class ProductsController extends BaseController
             'driveImages' => $driveImages,
             'categories' => (new CategoryModel())->orderBy('name')->findAll(),
             'filters' => ['q' => $query, 'category' => $category, 'status' => $status],
+            'canManage' => in_array(session()->get('role'), ['manager', 'owner'], true),
         ]);
     }
 
@@ -150,7 +151,8 @@ class ProductsController extends BaseController
         $db = Database::connect();
         $hasHistory = $db->table('stock_movements')->where('product_id', $id)->countAllResults()
             + $db->table('loans')->where('product_id', $id)->countAllResults()
-            + $db->table('adjustment_requests')->where('product_id', $id)->countAllResults();
+            + $db->table('adjustment_requests')->where('product_id', $id)->countAllResults()
+            + $db->table('stock_change_requests')->where('product_id', $id)->countAllResults();
         if ($hasHistory > 0 || (int) $product['stock'] > 0) {
             return redirect()->to(site_url('app/products'))->with('error', 'Barang ini sudah memiliki stok atau riwayat. Nonaktifkan barangnya supaya data tetap utuh.');
         }
