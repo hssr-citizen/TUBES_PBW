@@ -29,7 +29,7 @@ class Database extends Config
         'hostname'     => '127.0.0.1',
         'username'     => '',
         'password'     => '',
-        'database'     => 'inventaris_gudang',
+        'database'     => 'inventaris_gudangg',
         'DBDriver'     => 'MySQLi',
         'DBPrefix'     => '',
         'pConnect'     => false,

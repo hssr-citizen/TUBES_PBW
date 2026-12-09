@@ -29,8 +29,22 @@ class ProductsController extends BaseController
             $builder->where('products.is_active', $status === 'active' ? 1 : 0);
         }
         $products = $builder->orderBy('products.name')->get()->getResultArray();
+        $imageCatalogPath = ROOTPATH . 'public/assets/data/drive-product-images.json';
+        $imageCatalog = json_decode(file_get_contents($imageCatalogPath) ?: '[]', true);
+        $driveImages = [];
+        foreach (is_array($imageCatalog) ? $imageCatalog : [] as $image) {
+            if (! isset($image['name'], $image['file'])) {
+                continue;
+            }
+            $driveImages[strtolower(trim((string) $image['name']))] = [
+                'url' => base_url('assets/images/products/' . rawurlencode((string) $image['file'])),
+                'match' => (string) ($image['match'] ?? 'exact'),
+                'sourceName' => (string) ($image['sourceName'] ?? $image['name']),
+            ];
+        }
         return $this->renderPage('Daftar barang', 'products/index', [
             'products' => $products,
+            'driveImages' => $driveImages,
             'categories' => (new CategoryModel())->orderBy('name')->findAll(),
             'filters' => ['q' => $query, 'category' => $category, 'status' => $status],
         ]);

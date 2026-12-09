@@ -1,0 +1,374 @@
+[
+  {
+    "name": "Adidas Galaxy 7",
+    "id": "1k7-6irfAcudh84vgXWhgUBpnduoxKT7Y",
+    "category": "Sepatu Olahraga",
+    "file": "1k7-6irfAcudh84vgXWhgUBpnduoxKT7Y.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Adidas Runfalcon 5",
+    "id": "1sJGYZSJ6EA7V-olJSU5BwLkSrLflLkP8",
+    "category": "Sepatu Olahraga",
+    "file": "1sJGYZSJ6EA7V-olJSU5BwLkSrLflLkP8.webp",
+    "match": "exact"
+  },
+  {
+    "name": "Adidas Switch Move",
+    "id": "1_QAwaIHVQe9fkmgzIfm2iLA1EU7d8MQ0",
+    "category": "Sepatu Olahraga",
+    "file": "1_QAwaIHVQe9fkmgzIfm2iLA1EU7d8MQ0.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Puma Accent",
+    "id": "1-OYi1Qdf3aRJEwaeZx-M7ADldHfbC7-W",
+    "category": "Sepatu Olahraga",
+    "file": "1-OYi1Qdf3aRJEwaeZx-M7ADldHfbC7-W.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Puma Flyer Runner Mesh",
+    "id": "1SRiKCYqqzbnxQbykXaMc5lEb7p2SoaxO",
+    "category": "Sepatu Olahraga",
+    "file": "1SRiKCYqqzbnxQbykXaMc5lEb7p2SoaxO.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Puma Flyer Runner",
+    "id": "1MlZpCbI-8unggswPAZ58qoF2u1aWqAoW",
+    "category": "Sepatu Olahraga",
+    "file": "1MlZpCbI-8unggswPAZ58qoF2u1aWqAoW.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Puma Interflex Modern",
+    "id": "1PFQMLtXTJqSiBOBCNkqvWGj6vApRbMAi",
+    "category": "Sepatu Olahraga",
+    "file": "1PFQMLtXTJqSiBOBCNkqvWGj6vApRbMAi.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Puma Softride Clean V2",
+    "id": "14EPobYx16i9ecV13m8MNauVqYBReXWGU",
+    "category": "Sepatu Olahraga",
+    "file": "14EPobYx16i9ecV13m8MNauVqYBReXWGU.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Ardiles Sepatu Sekolah Pria Hitam Basic",
+    "id": "1_oUALMUM2x3yTaZFF0ZvTpnSBJtZi8XL",
+    "category": "Sepatu Sekolah",
+    "file": "1_oUALMUM2x3yTaZFF0ZvTpnSBJtZi8XL.png",
+    "match": "exact"
+  },
+  {
+    "name": "Bata Sepatu Sekolah Pria Hitam Tali",
+    "id": "1X4Hzg50nusB4EYYuujZd9TifbrSLHoNx",
+    "category": "Sepatu Sekolah",
+    "file": "1X4Hzg50nusB4EYYuujZd9TifbrSLHoNx.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Eagle Sepatu Sekolah Wanita Hitam Velcro",
+    "id": "1pE6HTK6DEWylzzI7leH1HWOi2XhYhyTI",
+    "category": "Sepatu Sekolah",
+    "file": "1pE6HTK6DEWylzzI7leH1HWOi2XhYhyTI.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Fladeo Sepatu Sekolah Wanita Hitam",
+    "id": "1uTDbl0KxayxHcLJzVy9iTbDf9fzesQNC",
+    "category": "Sepatu Sekolah",
+    "file": "1uTDbl0KxayxHcLJzVy9iTbDf9fzesQNC.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Spotec Sepatu Sekolah Hitam Unisex",
+    "id": "1Ypn799Pb-0ennbaNHtRf0loy42uZRGvj",
+    "category": "Sepatu Sekolah",
+    "file": "1Ypn799Pb-0ennbaNHtRf0loy42uZRGvj.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Adidas Litecourt Men's Shoes White",
+    "id": "14D-gIUc_1banxuJUreBBkuAmueV2zU6t",
+    "category": "Sepatu Kasual/casual",
+    "file": "14D-gIUc_1banxuJUreBBkuAmueV2zU6t.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Airwalk Gira Men's Lifestyle Shoes",
+    "id": "1rAHuHLaiBpv0hGKaQ_lQDznlQwbnHq8I",
+    "category": "Sepatu Kasual/casual",
+    "file": "1rAHuHLaiBpv0hGKaQ_lQDznlQwbnHq8I.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Converse Day One Court Unisex Sneakers",
+    "id": "1bgdKCs8iQSTA59T92csLD4TXU81K7PhD",
+    "category": "Sepatu Kasual/casual",
+    "file": "1bgdKCs8iQSTA59T92csLD4TXU81K7PhD.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Diadora Reidor Men's Lifestyle Shoes",
+    "id": "1ucXVpjWZX-vCH_C50PHy50F-Cc2ChNtS",
+    "category": "Sepatu Kasual/casual",
+    "file": "1ucXVpjWZX-vCH_C50PHy50F-Cc2ChNtS.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "New Balance 237 Men's Sneakers Shoes",
+    "id": "1QLvOt8XxdVI6c23i_sfiCskY88WO_rRT",
+    "category": "Sepatu Kasual/casual",
+    "file": "1QLvOt8XxdVI6c23i_sfiCskY88WO_rRT.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "New Balance 373 Men's Sneakers Shoes",
+    "id": "1UB9TDKA-O7bQz6A6_AK69eZ5fhZNRutt",
+    "category": "Sepatu Kasual/casual",
+    "file": "1UB9TDKA-O7bQz6A6_AK69eZ5fhZNRutt.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "New Balance 408 Unisex Sneakers Shoes",
+    "id": "1lzEoYFNjFWORQjaN_ELox5qrIq_xycNB",
+    "category": "Sepatu Kasual/casual",
+    "file": "1lzEoYFNjFWORQjaN_ELox5qrIq_xycNB.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Puma Smash V2 L Men's Sneaker Shoes",
+    "id": "1cpHrDL0plHTKkLqBW1zFDL-qLOqwgm8N",
+    "category": "Sepatu Kasual/casual",
+    "file": "1cpHrDL0plHTKkLqBW1zFDL-qLOqwgm8N.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Skechers Bobs Moda Flex Women's Lifestyle Shoes",
+    "id": "1yfl8apbntmHwhphSzed765_lOI0h5KW2",
+    "category": "Sepatu Kasual/casual",
+    "file": "1yfl8apbntmHwhphSzed765_lOI0h5KW2.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Skechers Bobs Skillz Women's Sneaker",
+    "id": "1JEyIe5XGhnjNpW67OHEH2FUOBH-draB-",
+    "category": "Sepatu Kasual/casual",
+    "file": "1JEyIe5XGhnjNpW67OHEH2FUOBH-draB-.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Skechers Bounder 2.0 Men's Sneakers",
+    "id": "1n7I_qIrSPARGhK9V_P2KrUQcmrPbEsLM",
+    "category": "Sepatu Kasual/casual",
+    "file": "1n7I_qIrSPARGhK9V_P2KrUQcmrPbEsLM.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Skechers Slip-Ins Ultra Flex 3.0 Women's Sneaker",
+    "id": "1OSdrlJzyntVrd12TTjPNVR1STCk8DcXN",
+    "category": "Sepatu Kasual/casual",
+    "file": "1OSdrlJzyntVrd12TTjPNVR1STCk8DcXN.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Skechers Slip-Ins Virtue Women's Sneaker",
+    "id": "1uxe9p9yUFoGKF1EzMhuni4Or5LIglTRt",
+    "category": "Sepatu Kasual/casual",
+    "file": "1uxe9p9yUFoGKF1EzMhuni4Or5LIglTRt.webp",
+    "match": "exact"
+  },
+  {
+    "name": "Skechers Uno Lite Men's Sneakers",
+    "id": "1FdWqK1pG5C9PIaoBCC5Ww5YvmWELz0Jg",
+    "category": "Sepatu Kasual/casual",
+    "file": "1FdWqK1pG5C9PIaoBCC5Ww5YvmWELz0Jg.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Skechers Slip-Ins Bobs B Flex 2.0 Men's Sneakers",
+    "id": "1oELmds5Vqbgx6cJ2o8gT6aQX4hlKusYT",
+    "category": "Sepatu Kasual/slip-on",
+    "file": "1oELmds5Vqbgx6cJ2o8gT6aQX4hlKusYT.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Skechers Vapor Foam Men's Sneakers",
+    "id": "1uOtRNNPrwPXJEQIfTPPc8EonM0m34nPw",
+    "category": "Sepatu Kasual/slip-on",
+    "file": "1uOtRNNPrwPXJEQIfTPPc8EonM0m34nPw.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "New Balance 411 v3 Men's Running Shoes",
+    "id": "12MN9j_grk5Y8CwrSgIjD2asipOCj2BAB",
+    "category": "Sepatu Pria/running",
+    "file": "12MN9j_grk5Y8CwrSgIjD2asipOCj2BAB.webp",
+    "match": "exact"
+  },
+  {
+    "name": "New Balance 430 v3 Men's Running Shoes",
+    "id": "1j0uYd1fqz5OERck02FxJWO0DaKuIb34s",
+    "category": "Sepatu Pria/running",
+    "file": "1j0uYd1fqz5OERck02FxJWO0DaKuIb34s.webp",
+    "match": "exact"
+  },
+  {
+    "name": "New Balance Fresh Foam X More v6 Men's Running Shoes",
+    "id": "1ysj0zjOBHgvrtVt4Yf_Oi7SSK09Ed4YT",
+    "category": "Sepatu Pria/running",
+    "file": "1ysj0zjOBHgvrtVt4Yf_Oi7SSK09Ed4YT.webp",
+    "match": "exact"
+  },
+  {
+    "name": "Nike Free 2025 Men's Road Running Shoes",
+    "id": "1zF3j4nlOeOuksdONCMPl4JlqXvdRD7Nv",
+    "category": "Sepatu Pria/running",
+    "file": "1zF3j4nlOeOuksdONCMPl4JlqXvdRD7Nv.webp",
+    "match": "exact"
+  },
+  {
+    "name": "Nike Revolution 8 Men's Road Running Shoes",
+    "id": "1Px8kQ6-0d36MgP2gAAg_Y7HIhW4nLcMf",
+    "category": "Sepatu Pria/running",
+    "file": "1Px8kQ6-0d36MgP2gAAg_Y7HIhW4nLcMf.webp",
+    "match": "exact"
+  },
+  {
+    "name": "Nike Run Defy Men's Road Running Shoes",
+    "id": "1Oru3lFxyoeXTuyVuEVQxY1LFbSQtJbXn",
+    "category": "Sepatu Pria/running",
+    "file": "1Oru3lFxyoeXTuyVuEVQxY1LFbSQtJbXn.webp",
+    "match": "exact"
+  },
+  {
+    "name": "Reebok Cityride Men's Running Shoes",
+    "id": "1i98KBodd_eAqd9dJ5EEA0Z83SCUB_Ue5",
+    "category": "Sepatu Pria/running",
+    "file": "1i98KBodd_eAqd9dJ5EEA0Z83SCUB_Ue5.webp",
+    "match": "exact"
+  },
+  {
+    "name": "Skechers Go Run Consistent 2.0 Men's Sneaker",
+    "id": "1_RucFEOOujiXUvRibJbJsjZcDQMy_UwK",
+    "category": "Sepatu Pria/running",
+    "file": "1_RucFEOOujiXUvRibJbJsjZcDQMy_UwK.webp",
+    "match": "exact"
+  },
+  {
+    "name": "Skechers Go Run Elevate 2.0 Men's Sneaker",
+    "id": "1RmDs-EN97Lx5aV4e0QmU4NU25cder4RL",
+    "category": "Sepatu Pria/running",
+    "file": "1RmDs-EN97Lx5aV4e0QmU4NU25cder4RL.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Skechers Jade Men's Training Shoes",
+    "id": "1QSJiQfsQXOXYelt4cDtFt1j246OhYTDK",
+    "category": "Sepatu Pria/trainning",
+    "file": "1QSJiQfsQXOXYelt4cDtFt1j246OhYTDK.webp",
+    "match": "exact"
+  },
+  {
+    "name": "Skechers Slip-Ins D'Lux Walker 3.0 Men's Training Shoes",
+    "id": "19Ih09avmC1kiFimQZOY5eAuNAa6QkdaY",
+    "category": "Sepatu Pria/trainning",
+    "file": "19Ih09avmC1kiFimQZOY5eAuNAa6QkdaY.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Skechers Slip-Ins Ultra Flex 4.0 Men's Training Shoes",
+    "id": "188U-qyiViNcGpQXWj8LXJZw76t52-840",
+    "category": "Sepatu Pria/trainning",
+    "file": "188U-qyiViNcGpQXWj8LXJZw76t52-840.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Skechers Summits Men's Training Shoes",
+    "id": "1CYyteS2YEo_Y81b4vG3Tkf9q0FIND9aU",
+    "category": "Sepatu Pria/trainning",
+    "file": "1CYyteS2YEo_Y81b4vG3Tkf9q0FIND9aU.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Skechers Go Walk Max Men's Walking Shoes",
+    "id": "1mXMdsfmoxa4KCO7ppBJOqlwKQyRASDFf",
+    "category": "Sepatu Pria/walking",
+    "file": "1mXMdsfmoxa4KCO7ppBJOqlwKQyRASDFf.webp",
+    "match": "exact"
+  },
+  {
+    "name": "Hoka Clifton 10 Wide Women's",
+    "id": "19O-W4Hp3rYd5Oq10g6W6ihoY0NrUtCIR",
+    "category": "Sepatu Wanita/running",
+    "file": "19O-W4Hp3rYd5Oq10g6W6ihoY0NrUtCIR.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Hoka Kawana 2 Women's Lifestyle",
+    "id": "1ud1uaOAnCoQ_VKHmD0f7Mwt__R7g6H1u",
+    "category": "Sepatu Wanita/running",
+    "file": "1ud1uaOAnCoQ_VKHmD0f7Mwt__R7g6H1u.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Hoka Mach X 3 Women's Running",
+    "id": "1e9ZTU0REiLebovTDhMWD5hRCnj1HoHaB",
+    "category": "Sepatu Wanita/running",
+    "file": "1e9ZTU0REiLebovTDhMWD5hRCnj1HoHaB.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Hoka Skyflow Women's Running",
+    "id": "1DCgldM2189IzaPaE47pDpn67qiaOjiSn",
+    "category": "Sepatu Wanita/running",
+    "file": "1DCgldM2189IzaPaE47pDpn67qiaOjiSn.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Puma Prowl Slip-on Women's Running Shoes",
+    "id": "1dNWipkuocq7ptfuZzDX286pn2nn2vp9u",
+    "category": "Sepatu Wanita/running",
+    "file": "1dNWipkuocq7ptfuZzDX286pn2nn2vp9u.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Hoka Speedgoat 6 Women's Running Shoes",
+    "id": "1rzUzKkrmkBTKYcc05lwn20i0CMNSbC-6",
+    "category": "Sepatu Wanita/trail",
+    "file": "1rzUzKkrmkBTKYcc05lwn20i0CMNSbC-6.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Skechers D'Lux Walker Women's Fitness Shoes",
+    "id": "10jbd2ZfdpJwxC8R5tMagD0jhQAZxr63J",
+    "category": "Sepatu Wanita/trainning",
+    "file": "10jbd2ZfdpJwxC8R5tMagD0jhQAZxr63J.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Skechers Dynamight 2.0 Women's Training Shoes",
+    "id": "1weg90q_HMFuih9j_nD59mCCedbImf1e7",
+    "category": "Sepatu Wanita/trainning",
+    "file": "1weg90q_HMFuih9j_nD59mCCedbImf1e7.jpg",
+    "match": "exact"
+  },
+  {
+    "name": "Skechers Skech Cloud Women's Training Shoes",
+    "id": "1cvwLtRX8HkWg6LxAWNiNYtSemPFohDZ9",
+    "category": "Sepatu Wanita/trainning",
+    "file": "1cvwLtRX8HkWg6LxAWNiNYtSemPFohDZ9.webp",
+    "match": "exact"
+  },
+  {
+    "name": "Puma Court Ultra Lite Men Lifestyle Shoes",
+    "id": "1cpHrDL0plHTKkLqBW1zFDL-qLOqwgm8N",
+    "category": "Sepatu Kasual/casual",
+    "file": "1cpHrDL0plHTKkLqBW1zFDL-qLOqwgm8N.jpg",
+    "match": "closest",
+    "sourceName": "Puma Smash V2 L Men's Sneaker Shoes"
+  }
+]

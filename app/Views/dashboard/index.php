@@ -11,11 +11,21 @@
 
 <?php if ($managerView): ?>
 <section class="panel manager-activity">
-    <div class="panel-header"><div><h3>Pergerakan stok bulan ini</h3><p>Jumlah unit per jenis aktivitas sejak awal bulan.</p></div><a class="button button-secondary button-small" href="<?= site_url('app/reports') ?>">Buka laporan →</a></div>
-    <div class="activity-summary">
-        <?php if ($monthlyActivity === []): ?><p class="empty-state">Belum ada pergerakan stok bulan ini.</p><?php endif ?>
-        <?php foreach ($monthlyActivity as $activity): ?><div class="activity-summary-item"><span><?= esc(movement_label($activity['type'])) ?></span><strong><?= number_format((int) $activity['quantity']) ?></strong></div><?php endforeach ?>
-    </div>
+    <div class="panel-header"><div><h3><?= session()->get('role') === 'owner' ? 'Grafik pergerakan stok bulan ini' : 'Pergerakan stok bulan ini' ?></h3><p>Jumlah unit per jenis aktivitas sejak awal bulan.</p></div><a class="button button-secondary button-small" href="<?= site_url('app/reports') ?>">Buka laporan →</a></div>
+    <?php if (session()->get('role') === 'owner'): ?>
+        <?php $maxActivity = max(1, ...array_map(static fn ($activity): int => (int) $activity['quantity'], $monthlyActivity ?: [['quantity' => 0]])); ?>
+        <div class="owner-bar-chart" role="img" aria-label="Grafik jumlah unit per jenis aktivitas stok bulan ini">
+            <?php if ($monthlyActivity === []): ?><p class="empty-state">Belum ada pergerakan stok bulan ini.</p><?php endif ?>
+            <?php foreach ($monthlyActivity as $activity): $quantity = (int) $activity['quantity']; $width = max(2, (int) round($quantity / $maxActivity * 100)); ?>
+                <div class="owner-bar-row"><span class="owner-bar-label"><?= esc(movement_label($activity['type'])) ?></span><span class="owner-bar-track"><span class="owner-bar-fill" style="width: <?= $width ?>%"></span></span><strong class="owner-bar-value"><?= number_format($quantity) ?></strong></div>
+            <?php endforeach ?>
+        </div>
+    <?php else: ?>
+        <div class="activity-summary">
+            <?php if ($monthlyActivity === []): ?><p class="empty-state">Belum ada pergerakan stok bulan ini.</p><?php endif ?>
+            <?php foreach ($monthlyActivity as $activity): ?><div class="activity-summary-item"><span><?= esc(movement_label($activity['type'])) ?></span><strong><?= number_format((int) $activity['quantity']) ?></strong></div><?php endforeach ?>
+        </div>
+    <?php endif ?>
 </section>
 <?php endif ?>
 
