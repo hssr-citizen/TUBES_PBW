@@ -11,14 +11,14 @@ services:
       - "${APP_PORT:-8080}:80"
     environment:
       CI_ENVIRONMENT: ${CI_ENVIRONMENT:-development}
-      app.baseURL: ${APP_BASE_URL:-http://localhost:8080/}
-      encryption.key: ${ENCRYPTION_KEY:?Set ENCRYPTION_KEY in .env.docker}
-      database.default.hostname: db
-      database.default.database: inventaris_gudangg
-      database.default.username: inventaris_app
-      database.default.password: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env.docker}
-      database.default.DBDriver: MySQLi
-      database.default.port: 3306
+      app_baseURL: ${APP_BASE_URL:-http://localhost:8080/}
+      encryption_key: ${ENCRYPTION_KEY:?Set ENCRYPTION_KEY in .env.docker}
+      database_default_hostname: db
+      database_default_database: inventaris_gudangg
+      database_default_username: inventaris_app
+      database_default_password: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env.docker}
+      database_default_DBDriver: MySQLi
+      database_default_port: 3306
     volumes:
       - app_writable:/var/www/html/writable
 
