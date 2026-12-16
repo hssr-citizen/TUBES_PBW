@@ -49,3 +49,13 @@ public/assets/  CSS dan grafik Canvas tanpa paket frontend tambahan
 ```
 
 Tabel contoh: `users`, `categories`, `locations`, `products`, `stock_movements`, `loans`, `sales`, dan `adjustment_requests`. Barang dan kategori yang sudah dipakai tidak dihapus permanen; nonaktifkan statusnya.
+
+## Menjalankan dengan Docker
+
+1. Pastikan Docker Desktop aktif. Salin `.env.docker.example` menjadi `.env.docker`, lalu isi password database yang berbeda dan kuat.
+2. Buat encryption key dengan `php spark key:generate` dari folder proyek. Salin nilai `encryption.key` yang dibuat ke `ENCRYPTION_KEY` di `.env.docker`. Untuk hosting, ubah `CI_ENVIRONMENT` menjadi `production` dan `APP_BASE_URL` ke alamat HTTPS situs Anda.
+3. Jalankan `docker compose --env-file .env.docker up --build -d`.
+4. Buka `http://localhost:8080`. Database `inventaris_gudangg` dibuat dan diisi dari `inventaris_gudangg.sql` saat volume MySQL pertama kali dibuat. Volume database menyimpan data setelah container dihentikan.
+5. Untuk akun uji lokal, jalankan `docker compose --env-file .env.docker exec app php spark db:seed WarehouseDemoSeeder`; terminal menampilkan akun dan passphrase yang disiapkan.
+
+Berkas `.env.docker` berisi rahasia dan jangan di-commit. Sebelum hosting, ganti semua akun uji dengan kredensial baru, gunakan HTTPS, dan simpan backup database. File SQL hanya diimpor otomatis ketika volume database masih kosong.
