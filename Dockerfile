@@ -3,21 +3,26 @@ FROM composer:2 AS composer
 FROM php:8.3-apache
 
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends libicu-dev libonig-dev libzip-dev unzip \
-    && docker-php-ext-install intl mbstring mysqli zip \
-    && a2enmod rewrite headers \
+    && apt-get install -y --no-install-recommends \
+        git \
+        libcurl4-openssl-dev \
+        libfreetype6-dev \
+        libicu-dev \
+        libjpeg62-turbo-dev \
+        libonig-dev \
+        libpng-dev \
+        libzip-dev \
+        unzip \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install -j"$(nproc)" curl gd intl mbstring mysqli pdo_mysql zip \
+    && a2enmod rewrite \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 
-RUN printf '%s\n' \
-        '<VirtualHost *:80>' \
-        '    DocumentRoot /var/www/html/public' \
-        '    ErrorLog ${APACHE_LOG_DIR}/error.log' \
-        '    CustomLog ${APACHE_LOG_DIR}/access.log combined' \
-        '</VirtualHost>' > /etc/apache2/sites-available/000-default.conf \
+RUN sed -ri 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/000-default.conf \
     && printf '%s\n' \
         '<Directory /var/www/html/public>' \
         '    AllowOverride All' \
@@ -27,12 +32,11 @@ RUN printf '%s\n' \
 
 WORKDIR /var/www/html
 
-COPY composer.json composer.lock ./
-RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
-
 COPY . .
 
-RUN mkdir -p writable/cache writable/logs writable/session writable/uploads writable/debugbar \
-    && chown -R www-data:www-data writable
+RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader \
+    && mkdir -p writable/cache writable/logs writable/session writable/debugbar writable/uploads \
+    && chown -R www-data:www-data writable \
+    && chmod -R 775 writable
 
 EXPOSE 80

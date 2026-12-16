@@ -182,6 +182,21 @@ class App extends BaseConfig
      */
     public array $proxyIPs = [];
 
+    public function __construct()
+    {
+        $trustedProxyRanges = getenv('TRUSTED_PROXY_IPS');
+        if (is_string($trustedProxyRanges) && trim($trustedProxyRanges) !== '') {
+            foreach (explode(',', $trustedProxyRanges) as $proxyRange) {
+                $proxyRange = trim($proxyRange);
+                if ($proxyRange !== '') {
+                    $this->proxyIPs[$proxyRange] = 'X-Forwarded-For';
+                }
+            }
+        }
+
+        parent::__construct();
+    }
+
     /**
      * --------------------------------------------------------------------------
      * Content Security Policy

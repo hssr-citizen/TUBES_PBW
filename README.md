@@ -50,12 +50,12 @@ public/assets/  CSS dan grafik Canvas tanpa paket frontend tambahan
 
 Tabel contoh: `users`, `categories`, `locations`, `products`, `stock_movements`, `loans`, `sales`, dan `adjustment_requests`. Barang dan kategori yang sudah dipakai tidak dihapus permanen; nonaktifkan statusnya.
 
-## Menjalankan dengan Docker
+## Deploy dengan Portainer dan Nginx Proxy Manager
 
-1. Pastikan Docker Desktop aktif. Salin `.env.docker.example` menjadi `.env.docker`, lalu isi password database yang berbeda dan kuat.
-2. Buat encryption key dengan `php spark key:generate` dari folder proyek. Salin nilai `encryption.key` yang dibuat ke `ENCRYPTION_KEY` di `.env.docker`. Untuk hosting, ubah `CI_ENVIRONMENT` menjadi `production` dan `APP_BASE_URL` ke alamat HTTPS situs Anda.
-3. Jalankan `docker compose --env-file .env.docker up --build -d`.
-4. Buka `http://localhost:8080`. Database `inventaris_gudangg` dibuat dan diisi dari `inventaris_gudangg.sql` saat volume MySQL pertama kali dibuat. Volume database menyimpan data setelah container dihentikan.
-5. Untuk akun uji lokal, jalankan `docker compose --env-file .env.docker exec app php spark db:seed WarehouseDemoSeeder`; terminal menampilkan akun dan passphrase yang disiapkan.
+1. Pastikan jaringan Docker eksternal `proxy-net` sudah dibuat oleh administrator server.
+2. Di Portainer, tambahkan `APP_BASE_URL`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `DB_ROOT_PASSWORD`, `ENCRYPTION_KEY`, dan `TRUSTED_PROXY_IPS` sebagai variabel Stack. Gunakan rahasia baru. Minta administrator nilai CIDR khusus jaringan `proxy-net`; jangan mempercayai semua alamat proxy.
+3. Deploy stack dari repository. Aplikasi tidak memublikasikan port host; buat Proxy Host Nginx Proxy Manager menuju `web:80`. Untuk phpMyAdmin, gunakan host terpisah menuju `phpmyadmin:80` dan batasi aksesnya.
+4. Database membuat skema kosong bernama sesuai `DB_DATABASE`. Impor `inventaris_gudangg.sql` lewat phpMyAdmin bila ingin memakai data awal. Setelah impor, buat atau reset akun aplikasi sebelum digunakan.
+5. Nginx Proxy Manager harus meneruskan HTTPS dan header `X-Forwarded-Proto`. Daftar `TRUSTED_PROXY_IPS` hanya memuat alamat/CIDR proxy yang dipercaya.
 
-Berkas `.env.docker` berisi rahasia dan jangan di-commit. Sebelum hosting, ganti semua akun uji dengan kredensial baru, gunakan HTTPS, dan simpan backup database. File SQL hanya diimpor otomatis ketika volume database masih kosong.
+Template nama variabel Portainer tersedia di `.env.docker.example`. Jangan commit file yang berisi nilai rahasia.

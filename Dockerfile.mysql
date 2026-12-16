@@ -1,3 +1,0 @@
-FROM mysql:8.4
-
-COPY inventaris_gudangg.sql /docker-entrypoint-initdb.d/01-inventaris_gudangg.sql
