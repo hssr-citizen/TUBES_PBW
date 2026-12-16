@@ -23,7 +23,9 @@ services:
       - app_writable:/var/www/html/writable
 
   db:
-    image: mysql:8.4
+    build:
+      context: .
+      dockerfile: Dockerfile.mysql
     restart: unless-stopped
     environment:
       MYSQL_DATABASE: inventaris_gudangg
@@ -32,7 +34,6 @@ services:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env.docker}
     volumes:
       - mysql_data:/var/lib/mysql
-      - ./inventaris_gudangg.sql:/docker-entrypoint-initdb.d/01-inventaris_gudangg.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping --host=127.0.0.1 --user=root --password=\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
       interval: 10s
