@@ -40,7 +40,7 @@ class App extends BaseConfig
      * something else. If you have configured your web server to remove this file
      * from your site URIs, set this variable to an empty string.
      */
-    public string $indexPage = 'index.php';
+    public string $indexPage = '';
 
     /**
      * --------------------------------------------------------------------------
@@ -157,7 +157,10 @@ class App extends BaseConfig
      * secure, the user will be redirected to a secure version of the page
      * and the HTTP Strict Transport Security (HSTS) header will be set.
      */
-    public bool $forceGlobalSecureRequests = ENVIRONMENT === 'production';
+    // HTTPS is terminated by Cloudflare/Nginx Proxy Manager before traffic
+    // reaches this container over the private Docker network. Enforce HTTPS
+    // at the edge so the app does not redirect-loop on the internal HTTP hop.
+    public bool $forceGlobalSecureRequests = false;
 
     /**
      * --------------------------------------------------------------------------
